@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dio7hba5q7vw6"]
+
+[node name="hud" type="Control"]
+layout_mode = 3
+anchor_top = 0.5
+anchor_right = 0.055
+anchor_bottom = 0.5
+offset_left = 36.0
+offset_top = -16.0
+offset_right = 12.64
+offset_bottom = 24.0
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Throw"

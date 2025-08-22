@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://dbl4hwyfpqfcq"]
+
+[ext_resource type="Material" uid="uid://4xvip58cy2e" path="res://models/granite_tile.tres" id="1_c1u0o"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qjn3i"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pwjnx"]
+material = ExtResource("1_c1u0o")
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yiu0m"]
+size = Vector3(50, 2, 50)
+
+[node name="floor" type="StaticBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_qjn3i")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34261, 0)
+mesh = SubResource("PlaneMesh_pwjnx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.518485, 0)
+shape = SubResource("BoxShape3D_yiu0m")

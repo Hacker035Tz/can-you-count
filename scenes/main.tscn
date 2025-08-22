@@ -1,0 +1,178 @@
+[gd_scene load_steps=8 format=3 uid="uid://dpnsojeeo4a72"]
+
+[ext_resource type="PackedScene" uid="uid://dbl4hwyfpqfcq" path="res://scenes/floor.tscn" id="1_2yav5"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_7sptt"]
+[ext_resource type="Script" path="res://scripts/chopsticks.gd" id="2_l0pnr"]
+[ext_resource type="PackedScene" uid="uid://dio7hba5q7vw6" path="res://scenes/hud.tscn" id="3_eo6ag"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tuubd"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_26wuu"]
+sky_material = SubResource("ProceduralSkyMaterial_tuubd")
+
+[sub_resource type="Environment" id="Environment_cf73e"]
+background_mode = 2
+sky = SubResource("Sky_26wuu")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="main" type="Node3D"]
+script = ExtResource("1_7sptt")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cf73e")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0.0373328, 0.442605, 0.895939, -0.498604, 0.785239, -0.367142, 0, 42.6655, -5.4369)
+shadow_enabled = true
+
+[node name="floor" parent="." instance=ExtResource("1_2yav5")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 31.078, 0)
+current = true
+
+[node name="chopsticks" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.8966, 0)
+script = ExtResource("2_l0pnr")
+
+[node name="hud" parent="." instance=ExtResource("3_eo6ag")]
+anchors_preset = 15
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+size_flags_vertical = 3
+
+[node name="Button" parent="hud" index="0"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 76.0
+offset_top = -62.0
+offset_right = -76.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="hud"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_right = 31.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Level : 1/7"
+
+[node name="choice" type="Control" parent="hud"]
+visible = false
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="hud/choice"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -27.0
+offset_right = 91.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "How Many Chopsticks ?"
+
+[node name="LineEdit" type="LineEdit" parent="hud/choice"]
+offset_left = 538.0
+offset_top = -2.0
+offset_right = 605.062
+offset_bottom = 29.0
+placeholder_text = "...."
+alignment = 1
+virtual_keyboard_type = 2
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+flat = true
+
+[node name="Button" type="Button" parent="hud/choice"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = 35.0
+offset_right = 23.0
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "i am confident"
+
+[node name="true" type="Label" parent="hud"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -136.0
+offset_right = 185.0
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Truee !!! 
+next level :"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="false" type="Label" parent="hud"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -185.0
+offset_top = -136.0
+offset_right = 185.0
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "False !!! 
+level 1 :"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="pressed" from="hud/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="hud/Button" to="chopsticks" method="_on_button_pressed"]
+[connection signal="pressed" from="hud/choice/Button" to="." method="_on_confident_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="hud"]
